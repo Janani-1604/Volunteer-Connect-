@@ -1,0 +1,133 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <title>Your volunteer home — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/></svg>
+            </span>
+            <span>volunteer<span class="brand-light">connect</span></span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Volunteer navigation">
+            <a href="{% url 'volunteer-opportunities' %}">Opportunities</a>
+            <a href="{% url 'volunteer-teams' %}">Teams</a>
+            <a href="{% url 'volunteer-coupons' %}">Rewards</a>
+            <a href="{% url 'volunteer-profile' %}">My profile</a>
+        </nav>
+        <div class="dashboard-user">
+            <span class="user-greeting">{{ request.user.first_name|default:request.user.username }}</span>
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="signout-button" type="submit">Sign out <span aria-hidden="true">↗</span></button>
+            </form>
+        </div>
+    </header>
+
+    <main class="dashboard-main">
+        {% if messages %}
+            <div class="dashboard-messages" aria-live="polite">
+                {% for message in messages %}<p class="dashboard-message {{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="dashboard-welcome">
+            <div>
+                <p class="form-eyebrow">YOUR VOLUNTEER SPACE</p>
+                <h1>Welcome, {{ request.user.first_name|default:request.user.username }}.</h1>
+                <p class="dashboard-lead">Small acts add up. Here’s where your next one can begin.</p>
+            </div>
+            <a class="button button-primary" href="{% url 'volunteer-opportunities' %}">Explore opportunities <span aria-hidden="true">→</span></a>
+        </div>
+
+        <section class="volunteer-stats" aria-label="Your volunteering summary">
+            <article class="volunteer-stat"><span class="stat-icon" aria-hidden="true">✳</span><strong>{{ confirmed_count }}</strong><span>Upcoming shifts</span></article>
+            <article class="volunteer-stat"><span class="stat-icon stat-icon-peach" aria-hidden="true">◷</span><strong>{{ pending_count }}</strong><span>Requests awaiting review</span></article>
+            <article class="volunteer-stat"><span class="stat-icon stat-icon-lilac" aria-hidden="true">♡</span><strong>{{ skills_count }}</strong><span>Skills on your profile</span></article>
+        </section>
+
+        <div class="dashboard-columns">
+            <section class="dashboard-section">
+                <div class="section-title-row">
+                    <div><p class="form-eyebrow">MAKE A DIFFERENCE</p><h2>Opportunities for you</h2></div>
+                    <a class="inline-link" href="{% url 'volunteer-opportunities' %}">View all <span aria-hidden="true">→</span></a>
+                </div>
+                {% if featured_opportunities %}
+                    <div class="dashboard-opportunity-list">
+                        {% for shift in featured_opportunities %}
+                            <article class="dashboard-opportunity">
+                                <span class="opportunity-date"><strong>{{ shift.start|date:"d" }}</strong>{{ shift.start|date:"M" }}</span>
+                                <div class="opportunity-copy">
+                                    <h3>{{ shift.zone.event.name }}</h3>
+                                    <p>{{ shift.zone.name }} · {{ shift.start|date:"D, M j" }} · {{ shift.start|date:"g:i A" }}</p>
+                                </div>
+                                <span class="spots-label">{{ shift.open_spots }} spot{{ shift.open_spots|pluralize }} open</span>
+                            </article>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <span aria-hidden="true">✿</span>
+                        <h3>Good things are growing.</h3>
+                        <p>There aren’t any upcoming opportunities posted yet. Check back soon or explore the board.</p>
+                        <a class="inline-link" href="{% url 'volunteer-opportunities' %}">Open opportunity board <span aria-hidden="true">→</span></a>
+                    </div>
+                {% endif %}
+            </section>
+
+            <aside class="profile-card">
+                <div class="profile-card-top"><span class="profile-avatar" aria-hidden="true">{{ request.user.first_name|default:request.user.username|first|upper }}</span><span class="profile-status"><span></span> Active</span></div>
+                <p class="form-eyebrow">YOUR PROFILE</p>
+                <h2>{{ request.user.get_full_name|default:request.user.username }}</h2>
+                <p class="profile-email">{{ request.user.email }}</p>
+                {% if profile.skills.all %}
+                    <div class="skill-chips">{% for skill in profile.skills.all %}<span>{{ skill.name }}</span>{% endfor %}</div>
+                {% else %}
+                    <p class="profile-prompt">Add the causes and skills you care about to help organizers find a great fit.</p>
+                {% endif %}
+                <a class="profile-edit-link" href="{% url 'volunteer-profile' %}">Update your profile <span aria-hidden="true">↗</span></a>
+            </aside>
+        </div>
+
+        <section class="dashboard-section commitment-section">
+            <div class="section-title-row">
+                <div><p class="form-eyebrow">YOUR COMMITMENTS</p><h2>Upcoming shifts</h2></div>
+            </div>
+            {% if active_signups or waitlist_entries %}
+                <div class="commitment-list">
+                    {% for signup in active_signups %}
+                        <article class="commitment-row">
+                            <div><h3>{{ signup.shift.zone.event.name }}</h3><p>{{ signup.shift.zone.name }} · {{ signup.shift.start|date:"D, M j" }} · {{ signup.shift.start|date:"g:i A" }}</p></div>
+                            <span class="signup-status status-{{ signup.status|lower }}">{{ signup.get_status_display }}</span>
+                            <form method="post" action="{% url 'cancel-shift-signup' signup.id %}">
+                                {% csrf_token %}
+                                <button class="quiet-action" type="submit">Cancel request</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                    {% for entry in waitlist_entries %}
+                        <article class="commitment-row">
+                            <div><h3>{{ entry.shift.zone.event.name }}</h3><p>{{ entry.shift.zone.name }} · {{ entry.shift.start|date:"D, M j" }} · Waitlist position {{ entry.position }}</p></div>
+                            <span class="signup-status status-waitlist">Waitlisted</span>
+                            <form method="post" action="{% url 'leave-waitlist' entry.id %}">
+                                {% csrf_token %}
+                                <button class="quiet-action" type="submit">Leave waitlist</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="commitment-empty"><p>You don’t have any upcoming shifts yet.</p><a class="inline-link" href="{% url 'volunteer-opportunities' %}">Find a shift to join <span aria-hidden="true">→</span></a></div>
+            {% endif %}
+        </section>
+    </main>
+    <footer class="auth-footer"><span>© VolunteerConnect</span><span>Good things happen together.</span></footer>
+</body>
+</html>

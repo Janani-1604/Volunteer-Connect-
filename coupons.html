@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Volunteer rewards — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <a class="brand" href="{% url 'home' %}"><span>volunteer<span class="brand-light">connect</span></span></a>
+        <nav class="dashboard-nav" aria-label="Volunteer navigation">
+            <a href="{% url 'volunteer-dashboard' %}">My home</a>
+            <a href="{% url 'volunteer-opportunities' %}">Opportunities</a>
+            <a href="{% url 'volunteer-teams' %}">Teams</a>
+            <a class="is-current" href="{% url 'volunteer-coupons' %}">Rewards</a>
+            <a href="{% url 'volunteer-profile' %}">My profile</a>
+        </nav>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="signout-button" type="submit">Sign out</button></form>
+    </header>
+    <main class="dashboard-main">
+        {% if messages %}<div class="dashboard-messages" aria-live="polite">{% for message in messages %}<p class="dashboard-message {{ message.tags }}">{{ message }}</p>{% endfor %}</div>{% endif %}
+        <div class="demo-page-heading">
+            <p class="form-eyebrow">A LITTLE THANK-YOU</p>
+            <h1>Volunteer rewards.</h1>
+            <p>Save community perks and share the coupon code with the participating local business. VolunteerConnect does not process payments.</p>
+        </div>
+        <section class="demo-card-grid" aria-label="Available volunteer rewards">
+            {% for coupon in coupons %}
+                <article class="demo-info-card">
+                    <p class="form-eyebrow">VALID THROUGH {{ coupon.valid_until|date:"M j, Y"|upper }}</p>
+                    <h2>{{ coupon.title }}</h2>
+                    <p><strong>{{ coupon.benefit }}</strong></p>
+                    <p>{{ coupon.description }}</p>
+                    {% if coupon.id in claimed_coupon_ids %}
+                        <span class="coupon-code">{{ coupon.code }}</span>
+                        <p>Saved to your rewards.</p>
+                    {% else %}
+                        <form method="post" action="{% url 'claim-coupon' coupon.id %}">
+                            {% csrf_token %}
+                            <button class="button button-primary" type="submit">Save this reward <span aria-hidden="true">→</span></button>
+                        </form>
+                    {% endif %}
+                </article>
+            {% empty %}
+                <section class="empty-opportunities"><h2>No rewards available right now.</h2><p>Check back later for new local perks.</p></section>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

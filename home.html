@@ -1,0 +1,160 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <meta name="description" content="Find meaningful ways to volunteer in your community with VolunteerConnect.">
+    <title>VolunteerConnect — Good things happen together</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+    <header class="site-header">
+        <div class="nav-shell">
+            <a class="brand" href="{% url 'home' %}" aria-label="VolunteerConnect home">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                        <path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/>
+                        <path d="M10 16h4l2-4 3 8 2-4h2" stroke="#173D31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </span>
+                <span>volunteer<span class="brand-light">connect</span></span>
+            </a>
+            <nav class="main-nav" aria-label="Main navigation">
+                <a href="#how-it-works">How it works</a>
+                <a href="#good-to-know">Why volunteer</a>
+            </nav>
+            <div class="nav-actions">
+                <a class="nav-login" href="{% url 'volunteer-login' %}">Volunteer log in</a>
+                <a class="nav-login nav-login-admin" href="{% url 'administrator-login' %}">Administrator <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow"><span class="eyebrow-dot"></span> A little time can go a long way</p>
+                    <h1>Good things<br>happen <span class="headline-highlight">together.</span></h1>
+                    <p class="hero-description">Bring your time, your talents, and your whole self. Find a way to help that feels right for you—and make your community stronger along the way.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="{% url 'volunteer-login' %}">Volunteer log in <span aria-hidden="true">→</span></a>
+                        <a class="text-link" href="{% url 'administrator-login' %}">Administrator access <span aria-hidden="true">↗</span></a>
+                    </div>
+                    <div class="hero-note">
+                        <span class="note-icon" aria-hidden="true">✳</span>
+                        <span>Show up as you are.<br><strong>Every helping hand belongs.</strong></span>
+                    </div>
+                </div>
+
+                <div class="hero-art" aria-label="Illustration of a community coming together">
+                    <div class="art-orbit orbit-one"></div>
+                    <div class="art-orbit orbit-two"></div>
+                    <span class="art-spark spark-one" aria-hidden="true">✳</span>
+                    <span class="art-spark spark-two" aria-hidden="true">✦</span>
+                    <div class="art-message">
+                        <span class="message-label">YOUR KIND OF IMPACT</span>
+                        <span class="message-title">Small acts.<br>Big-hearted change.</span>
+                        <span class="message-arrow" aria-hidden="true">↗</span>
+                    </div>
+                    <div class="people-card">
+                        <div class="people-heading">
+                            <span class="people-icon" aria-hidden="true">♡</span>
+                            <span>Better, side by side</span>
+                        </div>
+                        <div class="people-row" aria-hidden="true">
+                            <span class="person person-one">J</span>
+                            <span class="person person-two">A</span>
+                            <span class="person person-three">M</span>
+                            <span class="person person-four">S</span>
+                            <span class="people-plus">+</span>
+                        </div>
+                        <p>Different people. One good thing in common.</p>
+                    </div>
+                    <div class="art-tag tag-top"><span aria-hidden="true">✿</span> Made for your community</div>
+                    <div class="art-tag tag-bottom"><span aria-hidden="true">↗</span> Start where you are</div>
+                </div>
+            </div>
+            <div class="hero-bottom">
+                <span>GOOD FOR YOUR NEIGHBORS</span>
+                <span class="bottom-line"></span>
+                <span>GOOD FOR YOU, TOO</span>
+            </div>
+        </section>
+
+        <section class="intro-section" id="good-to-know">
+            <div class="section-kicker">MORE THAN LENDING A HAND <span>✳</span></div>
+            <div class="intro-layout">
+                <h2>Make room for<br><em>more good.</em></h2>
+                <div class="intro-copy">
+                    <p>Volunteering isn’t about having extra time or knowing all the answers. It’s about showing up in ways that fit your life—and finding that the smallest moments can mean the most.</p>
+                    <a class="inline-link" href="#how-it-works">See how it works <span aria-hidden="true">→</span></a>
+                </div>
+            </div>
+            <div class="value-grid">
+                <article class="value-card value-card-green">
+                    <span class="value-number">01</span>
+                    <span class="value-icon" aria-hidden="true">⌖</span>
+                    <h3>Close to home</h3>
+                    <p>Discover ways to support the people and places around you.</p>
+                    <span class="card-decoration" aria-hidden="true">✳</span>
+                </article>
+                <article class="value-card value-card-peach">
+                    <span class="value-number">02</span>
+                    <span class="value-icon" aria-hidden="true">◷</span>
+                    <h3>On your terms</h3>
+                    <p>Give what you can, when you can. Every bit of time counts.</p>
+                    <span class="card-decoration" aria-hidden="true">✳</span>
+                </article>
+                <article class="value-card value-card-lilac">
+                    <span class="value-number">03</span>
+                    <span class="value-icon" aria-hidden="true">♡</span>
+                    <h3>With good people</h3>
+                    <p>Meet neighbors who care about making a difference, too.</p>
+                    <span class="card-decoration" aria-hidden="true">✳</span>
+                </article>
+            </div>
+        </section>
+
+        <section class="how-section" id="how-it-works">
+            <div class="how-heading">
+                <p class="section-kicker">NO BIG GESTURES REQUIRED <span>✳</span></p>
+                <h2>Just start with <em>showing up.</em></h2>
+                <p class="how-subtitle">A good place to begin is closer than you think.</p>
+            </div>
+            <div class="steps">
+                <article class="step">
+                    <span class="step-number">01</span>
+                    <div><h3>Think about what matters</h3><p>People, causes, and skills you’d love to share.</p></div>
+                </article>
+                <span class="step-connector" aria-hidden="true">✳</span>
+                <article class="step">
+                    <span class="step-number">02</span>
+                    <div><h3>Find your kind of helping</h3><p>Choose an opportunity that fits your time and interests.</p></div>
+                </article>
+                <span class="step-connector" aria-hidden="true">✳</span>
+                <article class="step">
+                    <span class="step-number">03</span>
+                    <div><h3>See what grows</h3><p>Show up, meet your community, and make the day better.</p></div>
+                </article>
+            </div>
+            <a class="button button-dark" href="#good-to-know">See what you can bring <span aria-hidden="true">↑</span></a>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <a class="brand footer-brand" href="{% url 'home' %}">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/></svg>
+            </span>
+            <span>volunteer<span class="brand-light">connect</span></span>
+        </a>
+        <p>Good things happen when we do them together.</p>
+        <a href="{% url 'volunteer-login' %}">Volunteer log in</a>
+        <a href="{% url 'administrator-login' %}">Administrator log in <span aria-hidden="true">↗</span></a>
+        <span class="footer-copy">© VolunteerConnect</span>
+    </footer>
+</body>
+</html>

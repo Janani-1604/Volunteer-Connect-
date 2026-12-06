@@ -1,0 +1,53 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Community teams — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <a class="brand" href="{% url 'home' %}"><span>volunteer<span class="brand-light">connect</span></span></a>
+        <nav class="dashboard-nav" aria-label="Volunteer navigation">
+            <a href="{% url 'volunteer-dashboard' %}">My home</a>
+            <a href="{% url 'volunteer-opportunities' %}">Opportunities</a>
+            <a class="is-current" href="{% url 'volunteer-teams' %}">Teams</a>
+            <a href="{% url 'volunteer-coupons' %}">Rewards</a>
+            <a href="{% url 'volunteer-profile' %}">My profile</a>
+        </nav>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="signout-button" type="submit">Sign out</button></form>
+    </header>
+    <main class="dashboard-main">
+        <div class="demo-page-heading">
+            <p class="form-eyebrow">BETTER, SIDE BY SIDE</p>
+            <h1>Find your people.</h1>
+            <p>Meet the volunteer crews bringing neighbors together around the causes they care about.</p>
+        </div>
+        <section class="demo-card-grid" aria-label="Volunteer teams">
+            {% for team in teams %}
+                <article class="demo-info-card">
+                    <p class="form-eyebrow">{{ team.members.count }} TEAM MEMBERS</p>
+                    <h2>{{ team.name }}</h2>
+                    <p>{{ team.description }}</p>
+                    <div class="demo-member-list">
+                        {% for member in team.members.all|slice:":8" %}
+                            <span class="demo-member">{{ member.user.get_full_name|default:member.user.username }}</span>
+                        {% empty %}
+                            <span class="demo-member">Be the first to join</span>
+                        {% endfor %}
+                        {% if team.members.count > 8 %}<span class="demo-member">+{{ team.members.count|add:"-8" }} more</span>{% endif %}
+                    </div>
+                </article>
+            {% empty %}
+                <section class="empty-opportunities">
+                    <h2>Teams are coming soon.</h2>
+                    <p>Check back to meet other volunteers and discover local crews.</p>
+                </section>
+            {% endfor %}
+        </section>
+    </main>
+</body>
+</html>

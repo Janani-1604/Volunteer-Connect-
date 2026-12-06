@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Access denied — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="auth-page">
+    <main class="denied-card">
+        <span class="denied-icon" aria-hidden="true">!</span>
+        <p class="form-eyebrow">ACCOUNT ACCESS</p>
+        <h1>This page is for volunteers.</h1>
+        <p>Sign in with a volunteer account to continue, or return to the homepage.</p>
+        <div class="denied-actions">
+            <a class="auth-submit" href="{% url 'volunteer-login' %}">Volunteer sign in <span aria-hidden="true">→</span></a>
+            <a class="back-home" href="{% url 'home' %}">Back to home</a>
+        </div>
+    </main>
+</body>
+</html>

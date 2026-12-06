@@ -1,0 +1,88 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <title>Explore opportunities — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="dashboard-page">
+    <header class="dashboard-header">
+        <a class="brand" href="{% url 'home' %}">
+            <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/></svg></span>
+            <span>volunteer<span class="brand-light">connect</span></span>
+        </a>
+        <nav class="dashboard-nav" aria-label="Volunteer navigation">
+            <a href="{% url 'volunteer-dashboard' %}">My home</a>
+            <a class="is-current" href="{% url 'volunteer-opportunities' %}">Opportunities</a>
+            <a href="{% url 'volunteer-teams' %}">Teams</a>
+            <a href="{% url 'volunteer-coupons' %}">Rewards</a>
+            <a href="{% url 'volunteer-profile' %}">My profile</a>
+        </nav>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="signout-button" type="submit">Sign out <span aria-hidden="true">↗</span></button></form>
+    </header>
+
+    <main class="dashboard-main opportunities-main">
+        {% if messages %}
+            <div class="dashboard-messages" aria-live="polite">
+                {% for message in messages %}<p class="dashboard-message {{ message.tags }}">{{ message }}</p>{% endfor %}
+            </div>
+        {% endif %}
+        <p class="form-eyebrow">FIND YOUR NEXT GOOD THING</p>
+        <h1>Make a difference,<br><em>your way.</em></h1>
+        <p class="dashboard-lead">Explore upcoming shifts in your community. Find a cause that speaks to you and request a place.</p>
+
+        <form class="opportunity-search" method="get" role="search">
+            <label for="opportunity-query">Search opportunities</label>
+            <div><input id="opportunity-query" type="search" name="q" value="{{ query }}" placeholder="Try a cause, place, or skill" list="opportunity-suggestions" autocomplete="off"><datalist id="opportunity-suggestions">{% for suggestion in search_suggestions %}<option value="{{ suggestion }}">{% endfor %}</datalist><button type="submit">Search <span aria-hidden="true">→</span></button></div>
+        </form>
+
+        {% if shifts %}
+            <section class="opportunity-grid" aria-label="Available volunteer shifts">
+                {% for shift in shifts %}
+                    <article class="opportunity-card">
+                        <div class="opportunity-card-top">
+                            <span class="opportunity-category">{{ shift.zone.name }}</span>
+                            <span class="opportunity-date"><strong>{{ shift.start|date:"d" }}</strong>{{ shift.start|date:"M" }}</span>
+                        </div>
+                        <p class="form-eyebrow">{{ shift.zone.event.location|default:"YOUR COMMUNITY" }}</p>
+                        <h2>{{ shift.zone.event.name }}</h2>
+                        {% if shift.description %}<p class="opportunity-description">{{ shift.description }}</p>{% elif shift.zone.event.description %}<p class="opportunity-description">{{ shift.zone.event.description }}</p>{% else %}<p class="opportunity-description">Join neighbors and lend a hand at this community event.</p>{% endif %}
+                        <div class="opportunity-meta">
+                            <span><span aria-hidden="true">◷</span> {{ shift.start|date:"D, M j" }} · {{ shift.start|date:"g:i A" }}–{{ shift.end|date:"g:i A" }}</span>
+                            <span><span aria-hidden="true">♧</span> {{ shift.open_spots }} place{{ shift.open_spots|pluralize }} available</span>
+                        </div>
+                        {% with skills=shift.required_skills.all %}
+                            {% if skills %}<div class="skill-chips opportunity-skills">{% for skill in skills %}<span>{{ skill.name }}</span>{% endfor %}</div>{% endif %}
+                        {% endwith %}
+                        <div class="opportunity-card-action">
+                            {% if shift.my_signup_status %}
+                                <span class="signup-status status-{{ shift.my_signup_status|lower }}">Request {{ shift.my_signup_status|lower }}</span>
+                            {% elif shift.is_waitlisted %}
+                                <span class="signup-status status-waitlist">On the waitlist</span>
+                            {% else %}
+                                <form method="post" action="{% url 'signup-for-shift' shift.id %}">
+                                    {% csrf_token %}
+                                    <button class="button button-primary" type="submit">{% if shift.open_spots %}Request a place{% else %}Join the waitlist{% endif %} <span aria-hidden="true">→</span></button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    </article>
+                {% endfor %}
+            </section>
+        {% else %}
+            <section class="empty-opportunities">
+                <span aria-hidden="true">✿</span>
+                <p class="form-eyebrow">{% if query %}NO MATCHES JUST YET{% else %}NEW OPPORTUNITIES ARE GROWING{% endif %}</p>
+                <h2>{% if query %}Try another search.{% else %}Your community’s next good thing is on its way.{% endif %}</h2>
+                <p>{% if query %}We couldn’t find upcoming shifts for “{{ query }}”. Try another keyword or clear your search.{% else %}There are no upcoming shifts posted right now. Check back soon—new ways to help will show up here.{% endif %}</p>
+                {% if query %}<a class="inline-link" href="{% url 'volunteer-opportunities' %}">Clear search <span aria-hidden="true">→</span></a>{% endif %}
+            </section>
+        {% endif %}
+    </main>
+    <footer class="auth-footer"><span>© VolunteerConnect</span><span>Every helping hand belongs.</span></footer>
+</body>
+</html>

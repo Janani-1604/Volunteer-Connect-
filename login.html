@@ -1,0 +1,84 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <title>{% if administrator %}Administrator{% else %}Volunteer{% endif %} sign in — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="auth-page">
+    <header class="auth-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="VolunteerConnect home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/>
+                    <path d="M10 16h4l2-4 3 8 2-4h2" stroke="#173D31" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </span>
+            <span>volunteer<span class="brand-light">connect</span></span>
+        </a>
+        <a class="back-home" href="{% url 'home' %}"><span aria-hidden="true">←</span> Back to home</a>
+    </header>
+
+    <main class="auth-layout">
+        <aside class="auth-story {% if administrator %}auth-story-admin{% endif %}">
+            <span class="story-orbit story-orbit-one" aria-hidden="true"></span>
+            <span class="story-orbit story-orbit-two" aria-hidden="true"></span>
+            <div class="story-content">
+                <span class="story-label">{% if administrator %}THE ORGANIZER SPACE{% else %}YOUR COMMUNITY, YOUR WAY{% endif %}</span>
+                <h1>{% if administrator %}Good work<br>starts with<br><em>good people.</em>{% else %}Your next<br>good thing<br><em>starts here.</em>{% endif %}</h1>
+                <p>{% if administrator %}Sign in to manage your VolunteerConnect organization and support the people who make it happen.{% else %}Sign in to keep your volunteering journey moving. Your time and care make a real difference.{% endif %}</p>
+                <div class="story-signoff"><span aria-hidden="true">✳</span> Good things happen together.</div>
+            </div>
+            <div class="story-decoration" aria-hidden="true">VC<span>.</span></div>
+        </aside>
+
+        <section class="auth-panel" aria-labelledby="form-title">
+            <div class="auth-panel-inner">
+                <p class="form-eyebrow">{% if administrator %}SECURE ORGANIZER ACCESS{% else %}WELCOME BACK{% endif %}</p>
+                <h2 id="form-title">{% if administrator %}Administrator sign in{% else %}Volunteer sign in{% endif %}</h2>
+                <p class="form-intro">{% if administrator %}Use your staff account to access the administration area.{% else %}Enter your account details to continue to your volunteer home.{% endif %}</p>
+
+                <form method="post" class="auth-form">
+                    {% csrf_token %}
+                    {% if next_url %}<input type="hidden" name="next" value="{{ next_url }}">{% endif %}
+                    {% if form.non_field_errors %}
+                        <div class="form-alert" role="alert">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    {% for field in form %}
+                        <div class="form-field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {% if 'password' in field.name %}
+                                <div class="password-field-control">
+                                    {{ field }}
+                                    <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg>
+                                    </button>
+                                </div>
+                            {% else %}
+                                {{ field }}
+                            {% endif %}
+                            {% if field.errors %}<ul class="field-errors">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <button class="auth-submit" type="submit">Sign in <span aria-hidden="true">→</span></button>
+                </form>
+
+                <p class="auth-switch"><a href="{% url 'password_reset' %}">Forgot your password?</a></p>
+                {% if administrator %}
+                    <p class="auth-switch">Looking to volunteer? <a href="{% url 'volunteer-login' %}">Volunteer sign in</a></p>
+                {% else %}
+                    <p class="auth-switch">New to VolunteerConnect? <a href="{% url 'volunteer-register' %}">Create a volunteer account</a></p>
+                    <p class="auth-switch auth-switch-secondary">Are you an administrator? <a href="{% url 'administrator-login' %}">Use the administrator portal</a></p>
+                {% endif %}
+                <p class="auth-security"><span aria-hidden="true">♧</span> Your account is protected with secure sign-in.</p>
+            </div>
+        </section>
+    </main>
+    <footer class="auth-footer"><span>© VolunteerConnect</span><span>Here for the good we can do together.</span></footer>
+    <script src="{% static 'js/accounts.js' %}" defer></script>
+</body>
+</html>

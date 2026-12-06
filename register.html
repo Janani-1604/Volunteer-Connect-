@@ -1,0 +1,63 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f6ef">
+    <title>Create a volunteer account — VolunteerConnect</title>
+    <link rel="stylesheet" href="{% static 'css/site.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+</head>
+<body class="auth-page">
+    <header class="auth-header">
+        <a class="brand" href="{% url 'home' %}" aria-label="VolunteerConnect home">
+            <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 32 32" fill="none"><path d="M16 27S4.5 20.2 4.5 11.9A6.4 6.4 0 0 1 16 8.2a6.4 6.4 0 0 1 11.5 3.7C27.5 20.2 16 27 16 27Z" fill="currentColor"/></svg>
+            </span>
+            <span>volunteer<span class="brand-light">connect</span></span>
+        </a>
+        <a class="back-home" href="{% url 'home' %}"><span aria-hidden="true">←</span> Back to home</a>
+    </header>
+
+    <main class="register-layout">
+        <section class="register-card" aria-labelledby="form-title">
+            <p class="form-eyebrow">YOUR NEXT GOOD THING STARTS HERE</p>
+            <h1 id="form-title">Create your account</h1>
+            <p class="form-intro">Join your community and find ways to make a difference.</p>
+            <form method="post" class="auth-form register-form">
+                {% csrf_token %}
+                {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                {% for field in form %}
+                    <div class="form-field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {% if 'password' in field.name %}
+                            <div class="password-field-control">
+                                {{ field }}
+                                <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="m4 4 16 16"/></svg>
+                                </button>
+                            </div>
+                        {% else %}
+                            {{ field }}
+                        {% endif %}
+                        {% if field.help_text %}<p class="field-help">{{ field.help_text }}</p>{% endif %}
+                        {% if field.errors %}<ul class="field-errors">{% for error in field.errors %}<li>{{ error }}</li>{% endfor %}</ul>{% endif %}
+                    </div>
+                {% endfor %}
+                <button class="auth-submit" type="submit">Create volunteer account <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-switch">Already have an account? <a href="{% url 'volunteer-login' %}">Volunteer sign in</a></p>
+            <p class="auth-switch auth-switch-secondary">Need administrator access? <a href="{% url 'administrator-login' %}">Administrator portal</a></p>
+        </section>
+        <aside class="register-note">
+            <span class="register-note-icon" aria-hidden="true">✳</span>
+            <h2>Show up as you are.</h2>
+            <p>Every helping hand belongs. Start with what matters to you and take it one step at a time.</p>
+            <span class="register-note-art" aria-hidden="true">♡</span>
+        </aside>
+    </main>
+    <footer class="auth-footer"><span>© VolunteerConnect</span><span>Here for the good we can do together.</span></footer>
+    <script src="{% static 'js/accounts.js' %}" defer></script>
+</body>
+</html>
